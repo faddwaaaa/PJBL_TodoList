@@ -1,0 +1,76 @@
+<?php
+session_start();
+require "koneksi.php";
+
+if (!isset($_SESSION['id_user'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$id_user = $_SESSION['id_user'];
+$category = mysqli_query($koneksi, "SELECT * FROM category");
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah TodoList</title>
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+        }
+        .navbar-custom {
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom px-4">
+    <a class="navbar-brand fw-bold" href="index.php">TodoList</a>
+
+    <div class="ms-auto">
+        <a href="profil.php" class="text-white me-4 fw-semibold text-decoration-none">Profil</a>
+        <a href="logout.php" class="text-white me-4 fw-semibold text-decoration-none">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="form-container shadow-sm">
+        <h3 class="fw-bold text-center mb-4">Tambah TodoList</h3>
+        <form action="proses_tambah.php" method="POST">
+            <label class="fw-semibold">Judul</label>
+            <input type="text" name="title" class="form-control mb-3" required>
+
+            <label class="fw-semibold">Deskripsi</label>
+            <textarea name="description" rows="4" class="form-control mb-3" required></textarea>
+
+            <label class="fw-semibold">Kategori</label>
+            <select name="id_category" class="form-select mb-3" required>
+                <option value="">Pilih Kategori</option>
+                <?php while($k = mysqli_fetch_assoc($category)) { ?>
+                    <option value="<?= $k['id_category']; ?>"><?= $k['category']; ?></option>
+                <?php } ?>
+            </select>
+
+            <label class="fw-semibold">Status</label>
+            <select name="status" class="form-select mb-4" required>
+                <option value="Pending">Pending</option>
+                <option value="Done">Done</option>
+            </select>
+
+            <input type="hidden" name="id_user" value="<?= $id_user ?>">
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-success w-100">Simpan</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+</body>
+</html>
