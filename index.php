@@ -86,11 +86,11 @@ $categori = mysqli_query($koneksi, "SELECT * FROM category");
         <?php while ($todo = mysqli_fetch_assoc($query)) { ?>
         <div class="col-md-4">
             <div class="todo-card <?= $todo['status'] == 'Done' ? 'dark' : 'light' ?> shadow">
-                <h5 class="fw-bold"><?= $todo['title']; ?></h5>
+                <h5 class="fw-bold <?= $todo['status'] == 'Done' ? 'text-decoration-line-through' : 'light' ?>"><?= $todo['title']; ?></h5>
 
-                <small><?= $todo['description']; ?></small>
-                <p class="mt-3 mb-1"><strong>Kategori :</strong> <?= $todo['nama_kategori']; ?></p>
-                <p class="mb-3"><strong>Status :</strong> <?= $todo['status']; ?></p>
+                <small style="<?= $todo['status'] == 'Done' ? 'text-decoration:line-through' : 'light' ?>"><?= $todo['description']; ?></small>
+                <p class="mt-3 mb-1 <?= $todo['status'] == 'Done' ? 'text-decoration-line-through' : 'light' ?>"><strong>Kategori :</strong> <?= $todo['nama_kategori']; ?></p>
+                <p class="mb-3 <?= $todo['status'] == 'Done' ? 'text-decoration-line-through' : 'light' ?>"><strong>Status :</strong> <?= $todo['status']; ?></p>
 
                 <a href="edit.php?id_todo=<?= $todo['id_todo']; ?>" class="btn btn-primary btn-sm me-1">Edit</a>
                 <a href="hapus.php?id_todo=<?= $todo['id_todo']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Yakin ingin menghapus?');">Hapus</a>
@@ -102,4 +102,5 @@ $categori = mysqli_query($koneksi, "SELECT * FROM category");
 <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>
